@@ -1,0 +1,121 @@
+﻿<Window x:Class="MatrixCalculator.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Калькулятор матриц" Height="700" Width="1000"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Панель управления -->
+        <StackPanel Grid.Row="0" Grid.ColumnSpan="3" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Размер матрицы:" VerticalAlignment="Center" Margin="5"/>
+            <TextBox x:Name="txtSize" Width="50" Text="3" VerticalAlignment="Center" Margin="5"/>
+
+            <TextBlock Text="Тип данных:" VerticalAlignment="Center" Margin="5"/>
+            <ComboBox x:Name="cmbDataType" Width="80" SelectedIndex="0" Margin="5">
+                <ComboBoxItem Content="double"/>
+                <ComboBoxItem Content="int"/>
+                <ComboBoxItem Content="float"/>
+            </ComboBox>
+
+            <Button x:Name="btnGenerate" Content="Сгенерировать матрицы" Click="btnGenerate_Click" 
+                    Margin="5" Padding="10,5"/>
+        </StackPanel>
+
+        <!-- Настройки операций -->
+        <StackPanel Grid.Row="1" Grid.ColumnSpan="3" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Операция:" VerticalAlignment="Center" Margin="5"/>
+            <ComboBox x:Name="cmbOperation" Width="100" SelectedIndex="0" Margin="5">
+                <ComboBoxItem Content="Сложение"/>
+                <ComboBoxItem Content="Умножение"/>
+            </ComboBox>
+
+            <TextBlock Text="Тип расчета:" VerticalAlignment="Center" Margin="5"/>
+            <ComboBox x:Name="cmbCalculationType" Width="120" SelectedIndex="0" Margin="5">
+                <ComboBoxItem Content="Последовательно"/>
+                <ComboBoxItem Content="Параллельно"/>
+            </ComboBox>
+
+            <Button x:Name="btnCalculate" Content="Рассчитать" Click="btnCalculate_Click" 
+                    Margin="5" Padding="10,5"/>
+            <Button x:Name="btnSave" Content="Сохранить результат" Click="btnSave_Click" 
+                    Margin="5" Padding="10,5"/>
+        </StackPanel>
+
+        <!-- Матрица A -->
+        <StackPanel Grid.Row="2" Grid.Column="0" Margin="5">
+            <TextBlock Text="Матрица A" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,5"/>
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                <ItemsControl x:Name="matrixAControl">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid x:Name="matrixAGrid"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBox Text="{Binding Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                                   Width="60" Height="25" Margin="2"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </StackPanel>
+
+        <!-- Матрица B -->
+        <StackPanel Grid.Row="2" Grid.Column="1" Margin="5">
+            <TextBlock Text="Матрица B" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,5"/>
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                <ItemsControl x:Name="matrixBControl">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid x:Name="matrixBGrid"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBox Text="{Binding Value, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                                   Width="60" Height="25" Margin="2"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </StackPanel>
+
+        <!-- Матрица C (результат) -->
+        <StackPanel Grid.Row="2" Grid.Column="2" Margin="5">
+            <TextBlock Text="Результат C" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,5"/>
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                <ItemsControl x:Name="matrixCControl">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid x:Name="matrixCGrid"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBox Text="{Binding Value}" IsReadOnly="True" 
+                                   Background="LightGray" Width="60" Height="25" Margin="2"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </StackPanel>
+
+        <!-- Время выполнения -->
+        <StackPanel Grid.Row="3" Grid.ColumnSpan="3" Orientation="Horizontal" Margin="0,10,0,0">
+            <TextBlock x:Name="lblTime" Text="Время выполнения: " FontWeight="Bold" FontSize="14"/>
+        </StackPanel>
+    </Grid>
+</Window>
